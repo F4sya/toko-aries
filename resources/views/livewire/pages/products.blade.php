@@ -237,17 +237,15 @@ new #[Layout('layouts.app')] class extends Component
    }
 }; ?>
 
-<x-app-layout>
-   <x-slot name="header">
-       <div class="flex items-center justify-between">
-           <h2 class="font-semibold text-xl text-gray-800 leading-tight">Produk</h2>
-           <x-primary-button type="button" wire:click="create">Tambah produk</x-primary-button>
-       </div>
-   </x-slot>
-
+<div>
    <div class="py-12">
-       <div class="max-w-7xl mx-auto space-y-6 sm:px-6 lg:px-8">
-           <section class="bg-white p-6 shadow-sm sm:rounded-lg">
+       <div class="mx-auto max-w-[1400px] space-y-6 px-4 sm:px-6 lg:px-10">
+           <div class="flex items-center justify-between">
+               <h2 class="font-display text-2xl font-semibold text-app-text">Produk</h2>
+               <x-primary-button type="button" wire:click="create">Tambah produk</x-primary-button>
+           </div>
+
+           <section class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-6">
                @if (session()->has('status'))
                    <p class="mb-4 text-sm text-green-700" role="status">{{ session('status') }}</p>
                @endif
@@ -284,7 +282,7 @@ new #[Layout('layouts.app')] class extends Component
 
                <div class="mt-6 overflow-x-auto">
                    <table class="min-w-full divide-y divide-gray-200">
-                       <thead>
+                       <thead class="bg-app-background/70">
                            <tr>
                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Foto</th>
                                <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Nama</th>
@@ -297,7 +295,7 @@ new #[Layout('layouts.app')] class extends Component
                        </thead>
                        <tbody class="divide-y divide-gray-200">
                            @forelse ($this->products as $product)
-                               <tr wire:key="product-{{ $product->id }}">
+                               <tr wire:key="product-{{ $product->id }}" class="transition hover:bg-app-background/60">
                                    <td class="whitespace-nowrap px-4 py-3">
                                        @if ($product->image)
                                            <img
@@ -368,7 +366,7 @@ new #[Layout('layouts.app')] class extends Component
            wire:click.self="cancelEdit"
        >
            <div
-               class="mx-auto max-w-2xl rounded-lg bg-white p-6 shadow-xl"
+               class="mx-auto max-w-2xl rounded-2xl border border-app-border bg-app-card p-6 shadow-xl"
                role="dialog"
                aria-modal="true"
                aria-labelledby="product-form-title"
@@ -465,4 +463,4 @@ new #[Layout('layouts.app')] class extends Component
            </div>
        </div>
    @endif
-</x-app-layout>
+</div>

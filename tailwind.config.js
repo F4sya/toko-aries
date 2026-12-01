@@ -13,6 +13,17 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                display: ['Georgia', 'Times New Roman', 'serif'],
+            },
+            colors: {
+                app: {
+                    background: '#F4F1EB',
+                    sidebar: '#E8E2D8',
+                    primary: '#80664D',
+                    card: '#FFFFFF',
+                    text: '#332C25',
+                    border: '#DDD5CA',
+                },
             },
         },
     },

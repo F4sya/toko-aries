@@ -23,9 +23,12 @@ class ProductManagementTest extends TestCase
         $this->actingAs($this->admin());
         $category = Category::create(['name' => 'Minuman']);
 
-        $this->get(route('products.index'))
+        $response = $this->get(route('products.index'));
+
+        $response
             ->assertOk()
             ->assertSeeVolt('pages.products');
+        $this->assertSame(1, substr_count($response->getContent(), '<nav'));
 
         Volt::test('pages.products')
             ->call('create')
