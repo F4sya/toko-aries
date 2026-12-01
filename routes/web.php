@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Livewire\Volt\Volt;
 
 Route::view('/', 'welcome');
 
@@ -16,7 +17,7 @@ Route::middleware(['auth'])->group(function () {
         Route::view('products', 'placeholder', ['title' => 'Produk'])
             ->name('products.index');
 
-        Route::view('categories', 'placeholder', ['title' => 'Kategori'])
+        Volt::route('categories', 'pages.categories')
             ->name('categories.index');
 
         Route::view('reports', 'placeholder', ['title' => 'Laporan'])
