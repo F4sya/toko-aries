@@ -1,9 +1,13 @@
 <?php
 
+use App\Http\Controllers\MidtransNotificationController;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::view('/', 'welcome');
+
+Route::post('payments/midtrans/notification', MidtransNotificationController::class)
+    ->name('midtrans.notification');
 
 Route::middleware(['auth'])->group(function () {
     Route::view('dashboard', 'dashboard')
@@ -25,7 +29,7 @@ Route::middleware(['auth'])->group(function () {
     });
 
     Route::middleware('role:admin|kasir')->group(function () {
-        Route::view('cashier', 'placeholder', ['title' => 'Kasir'])
+        Volt::route('cashier', 'pages.cashier')
             ->name('cashier.index');
     });
 });

@@ -18,9 +18,12 @@ class CategoryManagementTest extends TestCase
     {
         $this->actingAs($this->admin());
 
-        $this->get(route('categories.index'))
+        $response = $this->get(route('categories.index'));
+
+        $response
             ->assertOk()
             ->assertSeeVolt('pages.categories');
+        $this->assertSame(1, substr_count($response->getContent(), '<nav'));
 
         Volt::test('pages.categories')
             ->set('name', 'Minuman')

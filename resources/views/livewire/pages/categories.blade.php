@@ -93,16 +93,14 @@ new #[Layout('layouts.app')] class extends Component
     }
 }; ?>
 
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Kategori
-        </h2>
-    </x-slot>
-
+<div>
     <div class="py-12">
-        <div class="max-w-7xl mx-auto space-y-6 sm:px-6 lg:px-8">
-            <section class="bg-white p-6 shadow-sm sm:rounded-lg">
+        <div class="mx-auto max-w-[1400px] space-y-6 px-4 sm:px-6 lg:px-10">
+            <h2 class="font-display text-2xl font-semibold text-app-text">
+                Kategori
+            </h2>
+
+            <section class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-6">
                 <h3 class="text-lg font-medium text-gray-900">
                     {{ $this->editingCategoryId ? 'Edit kategori' : 'Tambah kategori' }}
                 </h3>
@@ -139,7 +137,7 @@ new #[Layout('layouts.app')] class extends Component
                 </form>
             </section>
 
-            <section class="bg-white p-6 shadow-sm sm:rounded-lg">
+            <section class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-6">
                 <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                     <h3 class="text-lg font-medium text-gray-900">Daftar kategori</h3>
                     <div class="sm:w-80">
@@ -160,7 +158,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <div class="mt-4 overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200">
-                        <thead>
+                        <thead class="bg-app-background/70">
                             <tr>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Nama</th>
                                 <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Jumlah produk</th>
@@ -169,7 +167,7 @@ new #[Layout('layouts.app')] class extends Component
                         </thead>
                         <tbody class="divide-y divide-gray-200">
                             @forelse ($this->categories() as $category)
-                                <tr wire:key="category-{{ $category->id }}">
+                                <tr wire:key="category-{{ $category->id }}" class="transition hover:bg-app-background/60">
                                     <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-900">{{ $category->name }}</td>
                                     <td class="whitespace-nowrap px-4 py-3 text-sm text-gray-600">{{ $category->products_count }}</td>
                                     <td class="whitespace-nowrap px-4 py-3 text-right text-sm">
@@ -203,4 +201,4 @@ new #[Layout('layouts.app')] class extends Component
             </section>
         </div>
     </div>
-</x-app-layout>
+</div>

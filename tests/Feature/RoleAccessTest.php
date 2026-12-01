@@ -23,7 +23,9 @@ class RoleAccessTest extends TestCase
         $dashboard->assertOk();
         $this->get(route('products.index'))->assertOk();
         $this->get(route('categories.index'))->assertOk();
-        $this->get(route('cashier.index'))->assertOk();
+        $this->get(route('cashier.index'))
+            ->assertOk()
+            ->assertSeeVolt('pages.cashier');
         $this->get(route('reports.index'))->assertOk();
         $dashboard
             ->assertSeeText('Produk')
@@ -42,7 +44,9 @@ class RoleAccessTest extends TestCase
 
         $dashboard = $this->get(route('dashboard'));
         $dashboard->assertOk();
-        $this->get(route('cashier.index'))->assertOk();
+        $this->get(route('cashier.index'))
+            ->assertOk()
+            ->assertSeeVolt('pages.cashier');
         $this->get(route('products.index'))->assertForbidden();
         $this->get(route('categories.index'))->assertForbidden();
         $this->get(route('reports.index'))->assertForbidden();

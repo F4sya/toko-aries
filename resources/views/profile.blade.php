@@ -1,29 +1,28 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
+        <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#84776A]">Pengaturan akun</p>
+            <h1 class="mt-1 font-display text-2xl font-semibold text-app-text">{{ __('Profile') }}</h1>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+    <div class="mx-auto max-w-[1400px] space-y-5 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+            <div class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-8">
                 <div class="max-w-xl">
                     <livewire:profile.update-profile-information-form />
                 </div>
             </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+            <div class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-8">
                 <div class="max-w-xl">
                     <livewire:profile.update-password-form />
                 </div>
             </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
+            <div class="rounded-2xl border border-app-border bg-app-card p-5 shadow-sm sm:p-8">
                 <div class="max-w-xl">
                     <livewire:profile.delete-user-form />
                 </div>
             </div>
-        </div>
     </div>
 </x-app-layout>
