@@ -19,3 +19,5 @@ stock_movements(product_id, user_id, type, quantity, note).
 - Jangan pernah mengubah atau meng-commit file .env.
 - Satu fitur satu branch. Jangan commit langsung ke main.
 - Jangan membuat commit; aku yang akan meninjau lalu commit sendiri.
+- Jangan memasang package baru tanpa izin.
+- Jangan mengubah AGENTS.md, CLAUDE.md, composer.json, atau composer.lock kecuali diminta.
