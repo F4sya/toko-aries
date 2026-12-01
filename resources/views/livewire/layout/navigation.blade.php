@@ -33,6 +33,22 @@ new class extends Component
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @role('admin')
+                        <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')" wire:navigate>
+                            Produk
+                        </x-nav-link>
+                        <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')" wire:navigate>
+                            Kategori
+                        </x-nav-link>
+                    @endrole
+                    <x-nav-link :href="route('cashier.index')" :active="request()->routeIs('cashier.*')" wire:navigate>
+                        Kasir
+                    </x-nav-link>
+                    @role('admin')
+                        <x-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')" wire:navigate>
+                            Laporan
+                        </x-nav-link>
+                    @endrole
                 </div>
             </div>
 
@@ -84,6 +100,22 @@ new class extends Component
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @role('admin')
+                <x-responsive-nav-link :href="route('products.index')" :active="request()->routeIs('products.*')" wire:navigate>
+                    Produk
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.*')" wire:navigate>
+                    Kategori
+                </x-responsive-nav-link>
+            @endrole
+            <x-responsive-nav-link :href="route('cashier.index')" :active="request()->routeIs('cashier.*')" wire:navigate>
+                Kasir
+            </x-responsive-nav-link>
+            @role('admin')
+                <x-responsive-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')" wire:navigate>
+                    Laporan
+                </x-responsive-nav-link>
+            @endrole
         </div>
 
         <!-- Responsive Settings Options -->
