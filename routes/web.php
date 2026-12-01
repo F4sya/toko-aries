@@ -14,7 +14,7 @@ Route::middleware(['auth'])->group(function () {
         ->name('profile');
 
     Route::middleware('role:admin')->group(function () {
-        Route::view('products', 'placeholder', ['title' => 'Produk'])
+        Volt::route('products', 'pages.products')
             ->name('products.index');
 
         Volt::route('categories', 'pages.categories')
